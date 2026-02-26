@@ -1,0 +1,35 @@
+#include <vector>
+#include <string>
+
+using namespace std;
+
+class Solution {
+private:
+    // Mapping of digits to letters
+    const vector<string> mapping = {
+        "", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"
+    };
+
+    void backtrack(string digits, int index, string current, vector<string>& result) {
+        // Base case: current string is full length
+        if (index == digits.length()) {
+            result.push_back(current);
+            return;
+        }
+
+        // Get letters for the current digit (e.g., '2' -> "abc")
+        string letters = mapping[digits[index] - '0'];
+        for (char c : letters) {
+            backtrack(digits, index + 1, current + c, result);
+        }
+    }
+
+public:
+    vector<string> letterCombinations(string digits) {
+        if (digits.empty()) return {};
+        
+        vector<string> result;
+        backtrack(digits, 0, "", result);
+        return result;
+    }
+};
